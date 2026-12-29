@@ -1,0 +1,17 @@
+name: jobsearchtracker
+
+services:
+  backend:
+    build: ./server
+    restart: unless-stopped
+    # Attend server/main.py avec une variable `app = FastAPI()`
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      ENVIRONMENT: development
+      # 4 slashs = chemin absolu dans le conteneur
+      DATABASE_URL: sqlite:////data/jobtracker.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./server:/app
+      - ./data:/data  # fichier SQLite, conservé sur ta machine
