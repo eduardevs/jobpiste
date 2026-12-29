@@ -1,3 +1,3 @@
-fastapi
-uvicorn[standard]
-sqlmodel
+fastapi==0.170.1
+uvicorn[standard]==0.58.0
+sqlmodel==0.0.55

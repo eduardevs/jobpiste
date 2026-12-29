@@ -2,7 +2,6 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
 
 from database import create_tables, get_session
@@ -16,13 +15,6 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Job Search Tracker", lifespan=lifespan)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 SessionDep = Annotated[Session, Depends(get_session)]
 
